@@ -373,8 +373,8 @@ ${message}
 -------------------------------------------
 Sent via Corporate Portal.`;
 
-            // Destination WhatsApp: +977 981522666 (Nirajan Kumar, ED)
-            const waUrl = `https://wa.me/977981522666?text=${encodeURIComponent(waMsg)}`;
+            // Destination WhatsApp: +977 9815226636 (Nirajan Kumar, ED)
+            const waUrl = `https://wa.me/9779815226636?text=${encodeURIComponent(waMsg)}`;
             
             // Redirect to WhatsApp in new tab
             window.open(waUrl, '_blank');
