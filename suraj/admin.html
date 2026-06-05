@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreyam Engineering CMS | Admin Portal</title>
+    
+    <!-- Admin stylesheet -->
+    <link rel="stylesheet" href="admin.css">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- --- GLOBAL ALERT SYSTEM --- -->
+    <div style="position: fixed; top: 1.5rem; right: 1.5rem; z-index: 1100; max-width: 400px; width: calc(100% - 3rem);">
+        <div id="global-alert-success" class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="global-alert-success-text">Success!</span>
+        </div>
+        <div id="global-alert-error" class="alert alert-error">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="global-alert-error-text">An error occurred.</span>
+        </div>
+        <div id="global-alert-loading" class="alert alert-loading">
+            <div class="spinner"></div>
+            <span id="global-alert-loading-text">Processing task...</span>
+        </div>
+    </div>
+
+    <!-- --- LOGIN VIEW --- -->
+    <div id="login-view" class="login-wrapper">
+        <div class="glass-panel login-card">
+            <div class="login-logo">
+                <img src="assets/images/logo.png" alt="Shreyam Engineering Logo" onerror="this.src='https://placehold.co/100/111827/00f0ff?text=SE';">
+                <h1>SHREYAM</h1>
+                <p>CMS Control Center</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <div class="input-container">
+                        <input type="email" id="login-email" class="form-input" placeholder="admin@shreyam.com" required autocomplete="username">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-container">
+                        <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                    Access Dashboard
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- --- DASHBOARD VIEW --- -->
+    <div id="dashboard-view" class="dashboard-wrapper">
+        
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-container">
+                <a href="index.html" class="header-brand">
+                    <img src="assets/images/logo.png" alt="Logo" onerror="this.src='https://placehold.co/50/111827/00f0ff?text=SE';">
+                    <div>
+                        <h2>SHREYAM</h2>
+                        <span>CMS Dashboard</span>
+                    </div>
+                </a>
+                <div class="header-user">
+                    <span class="user-email" id="user-email-display">admin@shreyam.com</span>
+                    <button id="logout-btn" class="btn-secondary" style="padding: 0.5rem 1.25rem;">
+                        Sign Out
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="main-container">
+            
+            <!-- Sidebar Navigation -->
+            <aside class="glass-panel admin-sidebar">
+                <ul class="sidebar-menu">
+                    <li>
+                        <div class="sidebar-link active" data-target="general-section">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            <span>General Content</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="sidebar-link" data-target="services-section">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span>Services Portfolio</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="sidebar-link" data-target="pillars-section">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                            <span>Pillars & Stats</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="sidebar-link" data-target="security-section">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Security & Admins</span>
+                        </div>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                
+                <!-- 1. GENERAL CONTENT SECTION -->
+                <section id="general-section" class="glass-panel content-section active">
+                    <div class="section-header">
+                        <h3>General Content</h3>
+                        <p>Modify main textual items and media elements across the Home page, About us profile, and Contacts.</p>
+                    </div>
+                    
+                    <form id="general-content-form">
+                        
+                        <!-- HERO SETTINGS -->
+                        <h4 style="margin-bottom:1.5rem; color:var(--primary); font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">Hero Section</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="field-hero_badge">Hero Badge Pulse Text</label>
+                                <input type="text" id="field-hero_badge" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group">
+                                <label for="field-hero_bg_image">Hero Background Image URL</label>
+                                <input type="text" id="field-hero_bg_image" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label>Hero Background Uploader</label>
+                                <div class="upload-zone" data-target-input="field-hero_bg_image" data-bucket="site-assets">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <p>Drag & Drop or Click to Upload Hero background</p>
+                                    <span style="font-size:0.75rem; color:var(--text-dim);">Recommended: 1920x1080px JPG/PNG</span>
+                                    <img id="preview-field-hero_bg_image" class="upload-preview" alt="Preview">
+                                </div>
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-hero_title">Hero Title Text (HTML Allowed)</label>
+                                <input type="text" id="field-hero_title" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-hero_description">Hero Description</label>
+                                <textarea id="field-hero_description" class="form-input"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- ABOUT US SETTINGS -->
+                        <h4 style="margin:2.5rem 0 1.5rem 0; color:var(--primary); font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">Corporate Profile (About Us)</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="field-about_subtitle">About Subtitle</label>
+                                <input type="text" id="field-about_subtitle" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group">
+                                <label for="field-about_title">About Main Title</label>
+                                <input type="text" id="field-about_title" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-about_highlight">About Highlight Paragraph</label>
+                                <textarea id="field-about_highlight" class="form-input"></textarea>
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-about_p1">About Section Paragraph 1</label>
+                                <textarea id="field-about_p1" class="form-input"></textarea>
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-about_p2">About Section Paragraph 2</label>
+                                <textarea id="field-about_p2" class="form-input"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- EXECUTIVE DIRECTOR CARD -->
+                        <h4 style="margin:2.5rem 0 1.5rem 0; color:var(--primary); font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">Executive Director Profile</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="field-director_name">Director Name</label>
+                                <input type="text" id="field-director_name" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group">
+                                <label for="field-director_title">Director Designation</label>
+                                <input type="text" id="field-director_title" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group">
+                                <label for="field-director_avatar">Director Avatar Image URL</label>
+                                <input type="text" id="field-director_avatar" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group">
+                                <label>Director Avatar Uploader</label>
+                                <div class="upload-zone" data-target-input="field-director_avatar" data-bucket="site-assets" style="padding: 1rem;">
+                                    <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.5rem;"></i>
+                                    <p style="font-size:0.8rem;">Upload Avatar image</p>
+                                    <img id="preview-field-director_avatar" class="upload-preview" style="width:50px; height:50px;" alt="Preview">
+                                </div>
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-director_quote">Director Quote Quote</label>
+                                <textarea id="field-director_quote" class="form-input"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="field-director_phone">ED Contact Direct Line</label>
+                                <input type="text" id="field-director_phone" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group">
+                                <label for="field-director_email">ED Business Email</label>
+                                <input type="text" id="field-director_email" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-director_focus">ED Core Engineering Focus</label>
+                                <input type="text" id="field-director_focus" class="form-input" style="padding-left:1rem;">
+                            </div>
+                        </div>
+
+                        <!-- CONTACTS SETTINGS -->
+                        <h4 style="margin:2.5rem 0 1.5rem 0; color:var(--primary); font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">Contact & Office Settings</h4>
+                        <div class="form-grid">
+                            <div class="form-group form-grid-full">
+                                <label for="field-contact_headquarters">Headquarters Address</label>
+                                <input type="text" id="field-contact_headquarters" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-contact_emails">Communications Emails (separated by |)</label>
+                                <input type="text" id="field-contact_emails" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-contact_phones">Technical Hotlines (line breaks allowed)</label>
+                                <textarea id="field-contact_phones" class="form-input"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="field-contact_map_label">Google Map Location Label</label>
+                                <input type="text" id="field-contact_map_label" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group">
+                                <label for="field-contact_map_sub">Map Sub-label Address</label>
+                                <input type="text" id="field-contact_map_sub" class="form-input" style="padding-left:1rem;">
+                            </div>
+                            <div class="form-group form-grid-full">
+                                <label for="field-contact_map_link">Google Maps Redirect URL</label>
+                                <input type="url" id="field-contact_map_link" class="form-input" style="padding-left:1rem;">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                Save All Changes
+                                <i class="fa-solid fa-floppy-disk"></i>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- 2. SERVICES PORTFOLIO SECTION -->
+                <section id="services-section" class="glass-panel content-section">
+                    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                        <div>
+                            <h3>Services Portfolio</h3>
+                            <p>Add, edit, or delete Shreyam's engineering solutions dynamically.</p>
+                        </div>
+                        <button id="add-service-btn" class="btn-primary">
+                            Add New Service
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <!-- Services grid listing -->
+                    <div class="collection-grid" id="admin-services-list">
+                        <!-- Dynamically filled by JS -->
+                    </div>
+                </section>
+
+                <!-- 3. PILLARS & STATS SECTION -->
+                <section id="pillars-section" class="glass-panel content-section">
+                    <div class="section-header">
+                        <h3>Pillars & Statistics</h3>
+                        <p>Change your organizational core values (Pillars) and grid numerical metrics (Stats).</p>
+                    </div>
+
+                    <!-- Stats Editing -->
+                    <h4 style="margin-bottom:1.5rem; color:var(--primary); font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">Stats Counter Values</h4>
+                    <form id="stats-form">
+                        <div class="form-grid" id="stats-inputs-container">
+                            <!-- Filled dynamically by JS -->
+                        </div>
+                        <div class="form-actions" style="margin-bottom:3rem;">
+                            <button type="submit" class="btn-primary">
+                                Update Statistics
+                                <i class="fa-solid fa-chart-line"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Value Pillars Editing -->
+                    <h4 style="margin-bottom:1.5rem; color:var(--primary); font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">Core Value Pillars</h4>
+                    <form id="pillars-form">
+                        <div id="pillars-inputs-container">
+                            <!-- Filled dynamically by JS -->
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                Update Value Pillars
+                                <i class="fa-solid fa-award"></i>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- 4. SECURITY & ADMIN MANAGEMENT SECTION -->
+                <section id="security-section" class="glass-panel content-section">
+                    <div class="section-header">
+                        <h3>Security & Admins</h3>
+                        <p>Reset your administrator password or create and manage other administrator accounts.</p>
+                    </div>
+
+                    <!-- Change Password -->
+                    <h4 style="margin-bottom:1.5rem; color:var(--primary); font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">Change Password</h4>
+                    <form id="change-password-form">
+                        <div class="form-grid" style="grid-template-columns: 1fr;">
+                            <div class="form-group" style="max-width: 450px;">
+                                <label for="password-new">New Password</label>
+                                <div class="input-container">
+                                    <input type="password" id="password-new" class="form-input" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                            </div>
+                            <div class="form-group" style="max-width: 450px;">
+                                <label for="password-confirm">Confirm New Password</label>
+                                <div class="input-container">
+                                    <input type="password" id="password-confirm" class="form-input" placeholder="Retype new password" required autocomplete="new-password">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions" style="margin-bottom:3rem; justify-content: flex-start;">
+                            <button type="submit" class="btn-primary">
+                                Update Password
+                                <i class="fa-solid fa-key"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Add Admin (Make Admin Others) -->
+                    <h4 style="margin-bottom:1.5rem; color:var(--primary); font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">Manage Administrative Accounts</h4>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Create a new admin account. Newly registered administrators will be able to log in and update content using their email and password.</p>
+                    
+                    <form id="create-admin-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="new-admin-email">Admin Email Address</label>
+                                <div class="input-container">
+                                    <input type="email" id="new-admin-email" class="form-input" placeholder="e.g. nirajan.admin@gmail.com" required autocomplete="email">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-admin-password">Initial Password</label>
+                                <div class="input-container">
+                                    <input type="password" id="new-admin-password" class="form-input" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions" style="justify-content: flex-start;">
+                            <button type="submit" class="btn-primary">
+                                Register New Admin
+                                <i class="fa-solid fa-user-shield"></i>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- --- SERVICE ADD/EDIT MODAL OVERLAY --- -->
+    <div class="modal-overlay" id="service-modal">
+        <div class="glass-panel modal-card">
+            <div class="modal-header">
+                <h4 id="service-modal-title">Add Service</h4>
+                <button class="btn-icon" id="close-service-modal" style="border:none; font-size:1.25rem;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <form id="service-modal-form">
+                <input type="hidden" id="service-id-input">
+                
+                <div class="form-group">
+                    <label for="service-tag">Service Category Tag</label>
+                    <input type="text" id="service-tag" class="form-input" placeholder="e.g. INDUSTRIAL, AUTOMATION" required style="padding-left:1rem;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-title">Service Title</label>
+                    <input type="text" id="service-title" class="form-input" placeholder="Service Name" required style="padding-left:1rem;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-description">Service Description</label>
+                    <textarea id="service-description" class="form-input" placeholder="Provide service capabilities, details..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-image-url">Service Image URL</label>
+                    <input type="text" id="service-image-url" class="form-input" placeholder="assets/images/... or public link" required style="padding-left:1rem;">
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Service Image</label>
+                    <div class="upload-zone" data-target-input="service-image-url" data-bucket="site-assets">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Drag & Drop or Click to Upload Service Image</p>
+                        <img id="preview-service-image-url" class="upload-preview" alt="Preview">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-order">Sort Display Order</label>
+                    <input type="number" id="service-order" class="form-input" value="1" required style="padding-left:1rem;">
+                </div>
+                
+                <div class="form-actions" style="margin-top:2rem;">
+                    <button type="button" class="btn-secondary" id="cancel-service-modal">Cancel</button>
+                    <button type="submit" class="btn-primary" id="save-service-modal-btn">Save Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supabase CDN Client Library and config file -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    
+    <!-- Admin Controller -->
+    <script src="admin.js"></script>
+</body>
+</html>

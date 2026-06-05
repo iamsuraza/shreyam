@@ -1,5 +1,172 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --- 0. SUPABASE CMS INTEGRATION ---
+    const isSupabaseConfigured = 
+        typeof supabase !== 'undefined' && 
+        typeof SUPABASE_URL !== 'undefined' && 
+        typeof SUPABASE_ANON_KEY !== 'undefined' && 
+        SUPABASE_URL && 
+        SUPABASE_ANON_KEY && 
+        !SUPABASE_URL.includes('YOUR_SUPABASE') && 
+        !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+
+    let supabaseClient = null;
+
+    // Helper to escape HTML and prevent XSS
+    function escapeHtml(text) {
+        if (!text) return '';
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    async function loadDynamicContent() {
+        try {
+            // 1. Fetch general site content text variables
+            const { data: contentData, error: contentError } = await supabaseClient
+                .from('site_content')
+                .select('*');
+            
+            if (contentError) throw contentError;
+
+            if (contentData) {
+                contentData.forEach(item => {
+                    const el = document.getElementById(item.key);
+                    if (el) {
+                        if (item.key === 'hero_bg_image' || item.key === 'director_avatar') {
+                            el.src = item.value;
+                        } else if (item.key === 'contact_map_link') {
+                            el.href = item.value;
+                        } else if (item.key === 'contact_phones') {
+                            el.innerHTML = item.value.replace(/\n/g, '<br>');
+                        } else if (item.key === 'director_phone') {
+                            el.innerHTML = `<i class="fa-solid fa-phone"></i> Direct Line: ${escapeHtml(item.value)}`;
+                        } else if (item.key === 'director_email') {
+                            el.innerHTML = `<i class="fa-solid fa-envelope"></i> Email: ${escapeHtml(item.value)}`;
+                        } else if (item.key === 'director_focus') {
+                            el.innerHTML = `<i class="fa-solid fa-briefcase"></i> Core Focus: ${escapeHtml(item.value)}`;
+                        } else if (item.key === 'director_quote') {
+                            el.textContent = `"${item.value}"`;
+                        } else if (item.key === 'hero_title' || item.key === 'about_title' || item.key === 'about_highlight') {
+                            el.innerHTML = item.value; // Allow styling text gradients, etc.
+                        } else {
+                            el.textContent = item.value;
+                        }
+                    }
+                });
+            }
+
+            // 2. Fetch value pillars
+            const { data: pillarsData, error: pillarsError } = await supabaseClient
+                .from('pillars')
+                .select('*')
+                .order('sort_order', { ascending: true });
+            
+            if (pillarsError) throw pillarsError;
+
+            if (pillarsData && pillarsData.length > 0) {
+                const pillarsContainer = document.getElementById('pillars-container');
+                if (pillarsContainer) {
+                    pillarsContainer.innerHTML = pillarsData.map(pillar => `
+                        <div class="glass-panel pillar-card">
+                            <div class="pillar-icon">
+                                <i class="${escapeHtml(pillar.icon_class || 'fa-solid fa-gear')}"></i>
+                            </div>
+                            <h3>${escapeHtml(pillar.title)}</h3>
+                            <p>${escapeHtml(pillar.description)}</p>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // 3. Fetch services
+            const { data: servicesData, error: servicesError } = await supabaseClient
+                .from('services')
+                .select('*')
+                .order('sort_order', { ascending: true });
+            
+            if (servicesError) throw servicesError;
+
+            if (servicesData && servicesData.length > 0) {
+                const servicesContainer = document.getElementById('services-container');
+                if (servicesContainer) {
+                    servicesContainer.innerHTML = servicesData.map(service => `
+                        <div class="service-card">
+                            <div class="service-img">
+                                <img src="${service.image_url || 'assets/images/service_hydropower.png'}" alt="${escapeHtml(service.title)}">
+                            </div>
+                            <div class="service-content">
+                                <span class="service-tag">${escapeHtml(service.tag)}</span>
+                                <h3>${escapeHtml(service.title)}</h3>
+                                <p>${escapeHtml(service.description)}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // 4. Fetch stats
+            const { data: statsDbData, error: statsError } = await supabaseClient
+                .from('stats')
+                .select('*');
+            
+            if (statsError) throw statsError;
+
+            if (statsDbData) {
+                statsDbData.forEach(stat => {
+                    // Update statsData object values for counter animation
+                    if (statsData.hasOwnProperty(stat.key)) {
+                        statsData[stat.key] = stat.value;
+                    }
+                    // Update label element in DOM
+                    const labelEl = document.getElementById(`${stat.key}-label`);
+                    if (labelEl) {
+                        labelEl.textContent = stat.label;
+                    }
+                });
+                // Re-run stats animation in case the viewport is already focused here
+                statsAnimated = false;
+                animateStats();
+            }
+
+            // 5. Fetch maintenance timeline features
+            const { data: maintData, error: maintError } = await supabaseClient
+                .from('maintenance_features')
+                .select('*')
+                .order('sort_order', { ascending: true });
+            
+            if (maintError) throw maintError;
+
+            if (maintData && maintData.length > 0) {
+                const maintContainer = document.getElementById('maintenance-features-container');
+                if (maintContainer) {
+                    maintContainer.innerHTML = maintData.map((item, index) => `
+                        <div class="m-feat-item">
+                            <div class="m-feat-num">${String(index + 1).padStart(2, '0')}</div>
+                            <div class="m-feat-text">
+                                <h3>${escapeHtml(item.title)}</h3>
+                                <p>${escapeHtml(item.description)}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+        } catch (err) {
+            console.error('Error loading Supabase content:', err.message);
+        }
+    }
+
+    if (isSupabaseConfigured) {
+        supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        loadDynamicContent();
+    }
+
     // --- 1. MOBILE MENU TOGGLE ---
     const menuToggle = document.getElementById('menu-toggle');
     const navMenu = document.getElementById('nav-menu');
