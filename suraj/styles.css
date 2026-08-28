@@ -1072,6 +1072,7 @@ a {
 .director-avatar {
     width: 80px;
     height: 80px;
+    flex: 0 0 80px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--secondary) 0%, #ff8800 100%);
     display: flex;
